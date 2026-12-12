@@ -1,7 +1,7 @@
 /* 사이트 설정 — 여기만 고치면 돼요 */
 window.MALLANG_CONFIG = {
   SITE_NAME: '말랑마을 심리테스트',
-  SITE_URL: 'https://mbti.cocoranggames.com/', // 끝에 / 꼭 붙이기
+  SITE_URL: 'https://mallang.cocoranggames.com/', // 끝에 / 꼭 붙이기
   KAKAO_JS_KEY: '4d8f0396006588f0245355925b573994',
 
   // ── 방문자 분석: 구글 애널리틱스 측정 ID (예: 'G-ABC123XYZ') ──
