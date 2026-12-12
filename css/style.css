@@ -18,6 +18,8 @@ body {
   color: var(--ink);
   font: 16px/1.6 'Gowun Dodum', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   overflow-x: clip;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 h1, h2, h3, .jua, button { font-family: 'Jua', 'Gowun Dodum', sans-serif; font-weight: 400; }
 button { cursor: pointer; border: 0; color: inherit; font-size: inherit; }
@@ -53,12 +55,22 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--main); outline-
 .hero h1 { font-size: clamp(30px, 9vw, 40px); line-height: 1.15; margin: 10px 0 8px; white-space: pre-line; }
 .hero p { color: var(--sub); margin: 0 0 18px; white-space: pre-line; }
 .parade {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 6px;
   background: #fff; border-radius: 28px; padding: 14px 10px 10px; margin-bottom: 18px;
   box-shadow: 0 8px 24px rgba(160, 110, 70, .10);
 }
-.parade div { text-align: center; font-size: 13px; color: var(--sub); }
+.parade button { background: none; padding: 0 0 4px; text-align: center; font-family: 'Gowun Dodum'; font-size: 12px; color: var(--sub); line-height: 1.25; border-radius: 14px; }
+.parade button b { display: block; font-family: 'Jua'; font-weight: 400; font-size: 15px; color: var(--ink); }
+.badge { display: inline-block; background: var(--ink); color: #fff; font-family: 'Jua'; font-size: 15px; padding: 5px 14px; border-radius: 999px; }
+.axes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.axis { background: #fff; border-radius: 18px; padding: 12px 14px; box-shadow: 0 4px 0 var(--line); }
+.axis small { display: block; color: var(--sub); font-size: 13px; }
+.axis div { font-family: 'Jua'; font-size: 15px; white-space: nowrap; }
+.axis b { font-weight: 400; color: var(--main); font-size: 20px; }
+.axis i { font-style: normal; color: var(--sub); font-size: 12px; margin: 0 5px; }
+.hero .meta { margin: 16px 0 14px; }
 .parade svg { width: 100%; height: auto; display: block; }
+.parade { margin-bottom: 0; }
 .bob { animation: bob 2.4s ease-in-out infinite; }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 .section-title { font-size: 21px; margin: 30px 4px 12px; }
@@ -101,6 +113,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--main); outline-
 .slide { animation: slide .3s ease-out; }
 @keyframes slide { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
 
+.answers.two .answer { min-height: 84px; font-size: 18px; justify-content: flex-start; }
+
 /* 로딩 */
 .loading { text-align: center; padding-top: 18vh; }
 .loading .row { display: flex; justify-content: center; gap: 4px; }
@@ -138,6 +152,21 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--main); outline-
 .share h3 { font-size: 20px; margin: 0; }
 .share .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .more { margin-top: 30px; text-align: left; }
+
+.mbti { font-family: 'Jua'; font-size: clamp(56px, 18vw, 76px); line-height: 1; margin-top: 6px; letter-spacing: 2px; }
+.bars { display: grid; gap: 12px; }
+.bar { display: grid; grid-template-columns: 58px 1fr 58px 58px; align-items: center; gap: 8px; font-family: 'Jua'; font-size: 14px; color: var(--sub); }
+.bar span:nth-child(3) { text-align: right; }
+.bar span.on { color: var(--ink); }
+.bar .track { height: 12px; background: #F3E5DA; border-radius: 99px; overflow: hidden; display: flex; }
+.bar .track.r { justify-content: flex-end; }
+.bar .track i { display: block; height: 100%; background: var(--main); border-radius: 99px; }
+.bar em { font-style: normal; color: var(--main); text-align: right; }
+.dex { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.dex button { background: #fff; border-radius: 16px; padding: 6px 4px 6px; }
+.dex button.me { outline: 3px solid var(--main); }
+.dex svg { width: 100%; display: block; }
+.dex b { font-family: 'Jua'; font-weight: 400; font-size: 14px; }
 
 /* 광고/제휴 자리 */
 .ad { margin: 18px 0; text-align: center; }

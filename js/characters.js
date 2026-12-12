@@ -89,21 +89,6 @@
       ${blush(66, 134, 140)}
       <ellipse cx="82" cy="172" rx="13" ry="7" fill="#4E535B"/><ellipse cx="118" cy="172" rx="13" ry="7" fill="#4E535B"/>`,
 
-    otter: () => `
-      <circle cx="58" cy="70" r="10" fill="#8A5E40"/><circle cx="142" cy="70" r="10" fill="#8A5E40"/>
-      <ellipse cx="100" cy="118" rx="62" ry="66" fill="#A27350"/>
-      <ellipse cx="100" cy="158" rx="40" ry="24" fill="#E4C8A8"/>
-      <ellipse cx="100" cy="114" rx="34" ry="23" fill="#EED7BD"/>
-      ${line('M74 98 q8 6 16 0', 3.2)}${line('M110 98 q8 6 16 0', 3.2)}
-      <ellipse cx="100" cy="108" rx="8" ry="5.5" fill="#3B2A20"/>
-      ${line('M93 117 q7 6 14 0', 2.6)}
-      ${line('M70 112 L56 108 M70 118 L56 120', 1.8, '#7A5238')}${line('M130 112 L144 108 M130 118 L144 120', 1.8, '#7A5238')}
-      ${blush(70, 130, 126)}
-      <path d="M80 160 Q100 132 120 160 Z" fill="#F7B6C2"/>
-      ${line('M100 140 V160 M90 146 L94 160 M110 146 L106 160', 1.8, '#E58FA2')}
-      <circle cx="80" cy="158" r="9" fill="#8A5E40"/><circle cx="120" cy="158" r="9" fill="#8A5E40"/>
-      <text x="146" y="56" font-family="sans-serif" font-weight="700" font-size="18" fill="#B9A99A">z</text>
-      <text x="160" y="40" font-family="sans-serif" font-weight="700" font-size="13" fill="#CFC2B5">z</text>`,
 
     mole: () => `
       ${line('M94 52 q4 -12 10 -2 q3 -10 8 0', 3.2, '#55485F')}
@@ -146,26 +131,176 @@
       ${line('M94 134 q6 5 12 0', 2.6)}
       ${blush(78, 122, 132)}
       <path d="M152 62 c-4 -6 -12 -2 -8 4 l8 8 8 -8 c4 -6 -4 -10 -8 -4z" fill="#F78FA7"/>`,
+    koala: () => `
+      <circle cx="50" cy="76" r="29" fill="#A5ADB8"/><circle cx="50" cy="78" r="17" fill="#EDEFF2"/>
+      <circle cx="150" cy="76" r="29" fill="#A5ADB8"/><circle cx="150" cy="78" r="17" fill="#EDEFF2"/>
+      <circle cx="164" cy="56" r="7" fill="#F7A8C0"/><circle cx="172" cy="64" r="7" fill="#F7A8C0"/><circle cx="164" cy="70" r="7" fill="#F7A8C0"/><circle cx="157" cy="63" r="7" fill="#F7A8C0"/><circle cx="164" cy="63" r="4.5" fill="#FFE07A"/>
+      <ellipse cx="100" cy="118" rx="58" ry="60" fill="#B6BDC7"/>
+      <ellipse cx="100" cy="162" rx="32" ry="18" fill="#E3E6EA"/>
+      ${line('M72 106 q8 6 16 0', 3.2)}${line('M112 106 q8 6 16 0', 3.2)}
+      <ellipse cx="100" cy="122" rx="12" ry="15" fill="#3D3F47"/>
+      <ellipse cx="96" cy="115" rx="3.5" ry="2.5" fill="#fff" opacity=".5"/>
+      ${line('M93 142 q7 5 14 0', 2.6)}
+      ${blush(68, 132, 130)}
+      <path d="M126 168 q20 -20 34 -10 q-14 18 -34 10z" fill="#7FC48E"/>${line('M126 168 l26 -12', 1.8, '#5EA36E')}
+      <circle cx="124" cy="164" r="9" fill="#A5ADB8"/>
+      <ellipse cx="82" cy="176" rx="12" ry="6" fill="#A5ADB8"/><ellipse cx="118" cy="176" rx="12" ry="6" fill="#A5ADB8"/>`,
+
+    turtle: () => `
+      <ellipse cx="46" cy="164" rx="14" ry="9" fill="#B8DFA0"/><ellipse cx="154" cy="164" rx="14" ry="9" fill="#B8DFA0"/>
+      <ellipse cx="100" cy="134" rx="70" ry="54" fill="#5E9E5A" stroke="#8CC084" stroke-width="7"/>
+      <path d="M100 108 l20 12 v22 l-20 12 l-20 -12 v-22z" fill="#4C8549"/>
+      ${line('M80 120 L50 110 M120 120 L150 110 M80 142 L52 156 M120 142 L148 156 M100 154 V182', 3, '#4C8549')}
+      <circle cx="100" cy="82" r="42" fill="#B8DFA0"/>
+      ${line('M76 70 H90', 3.2)}${line('M110 70 H124', 3.2)}
+      ${eye(83, 82)}${eye(117, 82)}
+      ${line('M94 99 H106', 2.6)}
+      ${blush(70, 130, 94)}`,
+
+    deer: () => `
+      ${line('M78 62 L68 30 M71 42 L56 36 M74 52 L60 52', 6, '#8A5A3B')}
+      ${line('M122 62 L132 30 M129 42 L144 36 M126 52 L140 52', 6, '#8A5A3B')}
+      <ellipse cx="50" cy="88" rx="20" ry="10" fill="#D9A06B" transform="rotate(-22 50 88)"/><ellipse cx="50" cy="88" rx="12" ry="5" fill="#F2C9A8" transform="rotate(-22 50 88)"/>
+      <ellipse cx="150" cy="88" rx="20" ry="10" fill="#D9A06B" transform="rotate(22 150 88)"/><ellipse cx="150" cy="88" rx="12" ry="5" fill="#F2C9A8" transform="rotate(22 150 88)"/>
+      <ellipse cx="100" cy="118" rx="56" ry="62" fill="#DDA770"/>
+      <circle cx="80" cy="80" r="4" fill="#FFF3E2"/><circle cx="120" cy="80" r="4" fill="#FFF3E2"/><circle cx="100" cy="70" r="4.5" fill="#FFF3E2"/><circle cx="90" cy="64" r="3" fill="#FFF3E2"/><circle cx="110" cy="64" r="3" fill="#FFF3E2"/>
+      ${eye(82, 108, 6.5)}${eye(118, 108, 6.5)}
+      ${line('M73 103 l-4 -3 M127 103 l4 -3', 2.2)}
+      <ellipse cx="100" cy="140" rx="26" ry="19" fill="#FBEAD6"/>
+      <ellipse cx="100" cy="131" rx="7" ry="5" fill="#4A3428"/>
+      ${line('M93 145 q7 5 14 0', 2.4)}
+      ${blush(70, 130, 124)}
+      <path d="M150 140 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#FFD166"/>`,
+
+    owl: () => `
+      <path d="M52 76 L50 46 L76 64 Z" fill="#6A5142"/><path d="M148 76 L150 46 L124 64 Z" fill="#6A5142"/>
+      <ellipse cx="40" cy="128" rx="12" ry="30" fill="#6A5142" transform="rotate(12 40 128)"/>
+      <ellipse cx="160" cy="128" rx="12" ry="30" fill="#6A5142" transform="rotate(-12 160 128)"/>
+      <ellipse cx="100" cy="118" rx="60" ry="64" fill="#7E6250"/>
+      <circle cx="80" cy="102" r="24" fill="#F0E1CF"/><circle cx="120" cy="102" r="24" fill="#F0E1CF"/>
+      ${eye(80, 103, 9)}${eye(120, 103, 9)}
+      ${line('M66 90 L94 94', 3.4)}${line('M134 90 L106 94', 3.4)}
+      <path d="M93 116 h14 l-7 10z" fill="#F2B23E" stroke="#F2B23E" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="100" cy="156" rx="34" ry="22" fill="#CDB49C"/>
+      ${line('M86 148 l4 4 4 -4 M104 148 l4 4 4 -4 M95 160 l4 4 4 -4', 2, '#A68B72')}
+      <path d="M58 54 L100 38 L142 54 L100 70 Z" fill="#2F2A3A"/><rect x="80" y="56" width="40" height="12" rx="3" fill="#2F2A3A"/>
+      ${line('M142 54 V76', 2.4, '#FFD166')}<circle cx="142" cy="78" r="4" fill="#FFD166"/>
+      <ellipse cx="84" cy="180" rx="11" ry="5" fill="#F2B23E"/><ellipse cx="116" cy="180" rx="11" ry="5" fill="#F2B23E"/>`,
+
+    beaver: () => `
+      <ellipse cx="158" cy="160" rx="17" ry="30" fill="#6B4A2E" transform="rotate(-35 158 160)"/>
+      ${line('M150 146 l18 20 M144 156 l18 20 M162 142 l-14 26', 1.6, '#55391F')}
+      <circle cx="60" cy="68" r="11" fill="#8E5E39"/><circle cx="140" cy="68" r="11" fill="#8E5E39"/>
+      <ellipse cx="100" cy="118" rx="60" ry="62" fill="#A87449"/>
+      <ellipse cx="100" cy="132" rx="30" ry="20" fill="#EBCDAA"/>
+      ${line('M76 98 H90', 3)}${line('M110 98 H124', 3)}
+      ${eye(83, 108)}${eye(117, 108)}
+      <ellipse cx="100" cy="123" rx="8" ry="5.5" fill="#3B2A20"/>
+      <rect x="94" y="134" width="6" height="10" rx="1.5" fill="#fff" stroke="#D8C2A8" stroke-width="1.2"/><rect x="100" y="134" width="6" height="10" rx="1.5" fill="#fff" stroke="#D8C2A8" stroke-width="1.2"/>
+      ${blush(68, 132, 124)}
+      <g transform="rotate(-30 52 150)"><rect x="47" y="132" width="10" height="36" rx="4" fill="#9AA3AE"/><path d="M40 126 a12 12 0 1 1 24 0 h-7 v-6 h-10 v6z" fill="#9AA3AE"/></g>
+      <circle cx="56" cy="152" r="9" fill="#8E5E39"/>
+      <ellipse cx="82" cy="178" rx="12" ry="6" fill="#8E5E39"/><ellipse cx="118" cy="178" rx="12" ry="6" fill="#8E5E39"/>`,
+
+    whale: () => `
+      ${line('M100 64 q-4 -14 -14 -20 M100 64 q4 -14 14 -20 M100 64 V40', 4, '#9FD3F5')}
+      <path d="M100 30 c-4 -6 -12 -2 -8 4 l8 8 8 -8 c4 -6 -4 -10 -8 -4z" fill="#F78FA7"/>
+      <ellipse cx="38" cy="140" rx="12" ry="22" fill="#74AEDF" transform="rotate(-40 38 140)"/>
+      <ellipse cx="162" cy="140" rx="12" ry="22" fill="#74AEDF" transform="rotate(40 162 140)"/>
+      <ellipse cx="100" cy="124" rx="66" ry="58" fill="#8CC2EE"/>
+      <ellipse cx="100" cy="152" rx="44" ry="28" fill="#E3F1FC"/>
+      ${line('M82 140 v22 M100 138 v26 M118 140 v22', 1.6, '#C5DFF3')}
+      ${eye(80, 112, 6.5)}${eye(120, 112, 6.5)}
+      <circle cx="82" cy="109" r="1.6" fill="#fff"/><circle cx="122" cy="109" r="1.6" fill="#fff"/>
+      ${line('M93 128 q7 6 14 0', 2.6)}
+      ${blush(66, 134, 126)}
+      <path d="M156 70 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#FFD166"/>
+      <path d="M40 76 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z" fill="#FFD166"/>`,
+
+    dog: () => `
+      <ellipse cx="100" cy="118" rx="58" ry="60" fill="#EDBE78"/>
+      <ellipse cx="50" cy="104" rx="16" ry="32" fill="#C98C45" transform="rotate(18 50 104)"/>
+      <ellipse cx="150" cy="104" rx="16" ry="32" fill="#C98C45" transform="rotate(-18 150 104)"/>
+      ${eye(82, 106, 6.5)}${eye(118, 106, 6.5)}
+      <ellipse cx="100" cy="134" rx="27" ry="19" fill="#FFF1DC"/>
+      <ellipse cx="100" cy="124" rx="8.5" ry="6" fill="#3A2A22"/>
+      ${line('M90 134 q5 6 10 0 q5 6 10 0', 2.4)}
+      <path d="M96 138 h8 v7 a4 4 0 0 1 -8 0z" fill="#F48A8A"/>
+      ${blush(68, 132, 124)}
+      <path d="M62 166 Q100 182 138 166 L100 190 Z" fill="#6CC3A0"/>
+      <ellipse cx="80" cy="178" rx="12" ry="6" fill="#C98C45"/><ellipse cx="120" cy="178" rx="12" ry="6" fill="#C98C45"/>`,
+
+    fox: () => `
+      <g transform="rotate(32 44 150)"><ellipse cx="44" cy="150" rx="18" ry="36" fill="#F08A3C"/><ellipse cx="44" cy="178" rx="12" ry="12" fill="#FFF4E8"/></g>
+      <path d="M48 78 L56 30 L90 60 Z" fill="#F3913F" stroke="#F3913F" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M152 78 L144 30 L110 60 Z" fill="#F3913F" stroke="#F3913F" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M53 44 L56 30 L66 40 Z" fill="#4A3428" stroke="#4A3428" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M147 44 L144 30 L134 40 Z" fill="#4A3428" stroke="#4A3428" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="100" cy="114" rx="60" ry="60" fill="#F3913F"/>
+      <path d="M42 118 Q100 104 158 118 Q152 166 100 172 Q48 166 42 118 Z" fill="#FFF4E8"/>
+      ${line('M72 92 L90 96', 3.4)}${line('M110 92 L128 88', 3.4)}
+      ${eye(82, 106)}${eye(118, 106)}
+      <ellipse cx="100" cy="128" rx="6.5" ry="4.5" fill="#3A2A22"/>
+      ${line('M90 138 q8 6 18 -3', 2.6)}
+      ${blush(64, 136, 128)}
+      <ellipse cx="82" cy="176" rx="12" ry="6" fill="#4A3428"/><ellipse cx="118" cy="176" rx="12" ry="6" fill="#4A3428"/>`,
+
+    monkey: () => `
+      <circle cx="42" cy="106" r="19" fill="#9B6A4A"/><circle cx="42" cy="106" r="10" fill="#F4C9A8"/>
+      <circle cx="158" cy="106" r="19" fill="#9B6A4A"/><circle cx="158" cy="106" r="10" fill="#F4C9A8"/>
+      <ellipse cx="100" cy="170" rx="34" ry="16" fill="#8A5C3E"/>
+      <ellipse cx="100" cy="110" rx="58" ry="58" fill="#9B6A4A"/>
+      <circle cx="84" cy="104" r="23" fill="#F4C9A8"/><circle cx="116" cy="104" r="23" fill="#F4C9A8"/>
+      <ellipse cx="100" cy="130" rx="36" ry="24" fill="#F4C9A8"/>
+      <path d="M46 78 Q100 58 154 78 L152 90 Q100 70 48 90 Z" fill="#E85D5D"/>
+      <path d="M150 82 l18 -6 -4 14z" fill="#E85D5D"/>
+      ${eye(85, 104)}${eye(115, 104)}
+      ${line('M94 118 h1 M105 118 h1', 3)}
+      <path d="M84 130 Q100 152 116 130 Z" fill="#D9534A"/><path d="M86 130 h28 v4 h-28z" fill="#fff"/>
+      ${blush(66, 134, 126)}`,
   };
 
+  /* 16유형: MBTI, 이름, 별명, 궁합(best)/상극(worst) */
   const CHARS = {
-    hedgehog: { name: '고슴이', animal: '고슴도치', color: '#FBE3D0', accent: '#C27A4E' },
-    penguin:  { name: '펭군',   animal: '펭귄',     color: '#DCE5F7', accent: '#3E5A9E' },
-    hamster:  { name: '햄찌',   animal: '햄스터',   color: '#FFEBC4', accent: '#D98E2B' },
-    raccoon:  { name: '너구링', animal: '너구리',   color: '#E3E6EB', accent: '#5D6470' },
-    otter:    { name: '수달이', animal: '수달',     color: '#EFE2D2', accent: '#9A6B45' },
-    mole:     { name: '두더',   animal: '두더지',   color: '#EBDFF2', accent: '#7D5D9A' },
-    duck:     { name: '꽥꽥이', animal: '오리',     color: '#FFF3B5', accent: '#D99A00' },
-    sheep:    { name: '몽실이', animal: '양',       color: '#E2F2E4', accent: '#4F9A62' },
+    turtle:   { mbti: 'ISTJ', name: '거부기',   animal: '거북이',   color: '#DDF0D3', accent: '#3F8A4A' },
+    hedgehog: { mbti: 'ISFJ', name: '고슴이',   animal: '고슴도치', color: '#FBE3D0', accent: '#C27A4E' },
+    deer:     { mbti: 'INFJ', name: '사슴비',   animal: '사슴',     color: '#F6E6D3', accent: '#A86A3A' },
+    owl:      { mbti: 'INTJ', name: '부엉박사', animal: '부엉이',   color: '#E7E0EE', accent: '#5B4A7A' },
+    beaver:   { mbti: 'ISTP', name: '비버리',   animal: '비버',     color: '#EFE1D2', accent: '#8A5A33' },
+    koala:    { mbti: 'ISFP', name: '코알이',   animal: '코알라',   color: '#E5EAF0', accent: '#5F6B7A' },
+    whale:    { mbti: 'INFP', name: '고래뭉',   animal: '아기 고래', color: '#DCEEFB', accent: '#3C83C4' },
+    mole:     { mbti: 'INTP', name: '두더',     animal: '두더지',   color: '#EBDFF2', accent: '#7D5D9A' },
+    monkey:   { mbti: 'ESTP', name: '몽키',     animal: '원숭이',   color: '#FBE0D6', accent: '#C2493E' },
+    hamster:  { mbti: 'ESFP', name: '햄찌',     animal: '햄스터',   color: '#FFEBC4', accent: '#D98E2B' },
+    duck:     { mbti: 'ENFP', name: '꽥꽥이',   animal: '오리',     color: '#FFF3B5', accent: '#C98E00' },
+    raccoon:  { mbti: 'ENTP', name: '너구링',   animal: '너구리',   color: '#E3E6EB', accent: '#5D6470' },
+    penguin:  { mbti: 'ESTJ', name: '펭군',     animal: '펭귄',     color: '#DCE5F7', accent: '#3E5A9E' },
+    sheep:    { mbti: 'ESFJ', name: '몽실이',   animal: '양',       color: '#E2F2E4', accent: '#4F9A62' },
+    dog:      { mbti: 'ENFJ', name: '댕댕이',   animal: '강아지',   color: '#FFEACC', accent: '#C27A1E' },
+    fox:      { mbti: 'ENTJ', name: '여울이',   animal: '여우',     color: '#FFE2CC', accent: '#D0601C' },
   };
-  const ORDER = ['hedgehog', 'penguin', 'hamster', 'raccoon', 'otter', 'mole', 'duck', 'sheep'];
+  const ORDER = Object.keys(CHARS);
+  const BY_MBTI = {};
+  ORDER.forEach((id) => (BY_MBTI[CHARS[id].mbti] = id));
+  // 많이 알려진 MBTI 궁합표 기준
+  const MATCH = {
+    ISTJ: ['ESFP', 'ENFP'], ISFJ: ['ESFP', 'ENTP'], INFJ: ['ENFP', 'ESTP'], INTJ: ['ENFP', 'ESFP'],
+    ISTP: ['ESFJ', 'ENFJ'], ISFP: ['ENFJ', 'ENTJ'], INFP: ['ENFJ', 'ESTJ'], INTP: ['ENTJ', 'ESFJ'],
+    ESTP: ['ISFJ', 'INFJ'], ESFP: ['ISFJ', 'INTJ'], ENFP: ['INFJ', 'ISTJ'], ENTP: ['INFJ', 'ISFJ'],
+    ESTJ: ['ISTP', 'INFP'], ESFJ: ['ISFP', 'INTP'], ENFJ: ['INFP', 'ISTP'], ENTJ: ['INTP', 'ISFP'],
+  };
+  ORDER.forEach((id) => {
+    const [b, w] = MATCH[CHARS[id].mbti];
+    CHARS[id].best = BY_MBTI[b];
+    CHARS[id].worst = BY_MBTI[w];
+  });
 
   function svg(id, opts = {}) {
     const bg = opts.bg ? `<circle cx="100" cy="108" r="96" fill="${CHARS[id].color}"/>` : '';
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="${CHARS[id].name}" class="${opts.cls || ''}">${bg}${ART[id]()}</svg>`;
   }
 
-  const api = { CHARS, ORDER, svg };
+  const api = { CHARS, ORDER, BY_MBTI, svg };
   if (typeof module !== 'undefined') module.exports = api;
   else root.Mallang = Object.assign(root.Mallang || {}, api);
 })(this);

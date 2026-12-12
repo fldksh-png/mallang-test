@@ -1,14 +1,15 @@
 /* 말랑마을 심리테스트 — 화면 로직 */
 {
   const C = window.MALLANG_CONFIG;
-  const { CHARS, ORDER, svg, TESTS, score } = window.Mallang;
+  const { CHARS, ORDER, BY_MBTI, svg, TESTS, AXES, score } = window.Mallang;
   const $app = document.getElementById('app');
   const $modal = document.getElementById('modal');
   const $toast = document.getElementById('toast');
   const byId = (id) => TESTS.find((t) => t.id === id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const go = (h) => { location.hash = h; };
-  const thumbChar = { friend: 'hamster', love: 'duck', chat: 'penguin' };
+  const thumbChar = { friend: 'whale', love: 'duck', chat: 'penguin' };
+  const NOTE = '재미로 보는 테스트이며 공식 MBTI® 검사가 아니에요. 말랑마을 친구들은 이 사이트의 오리지널 캐릭터예요.';
 
   let play = null; // { id, step, answers }
 
@@ -22,7 +23,7 @@
   const testCard = (t) => `
     <button class="tcard" data-go="#/t/${t.id}">
       <span class="thumb" style="background:${CHARS[thumbChar[t.id] || 'sheep'].color}">${svg(thumbChar[t.id] || 'sheep')}</span>
-      <span><b>${esc(t.short)}</b><small>${t.questions.length}문항 · 약 1분</small></span>
+      <span><b>${esc(t.short)}</b><small>${t.questions.length}문항 · ${t.time} · 16유형</small></span>
     </button>`;
 
   function adfit(slot) {
@@ -50,17 +51,25 @@
     $app.innerHTML = `
       ${top(false)}
       <section class="hero">
+        <span class="badge">MBTI 캐릭터 테스트</span>
         <h1>${esc(main.title)}</h1>
         <p>${esc(main.desc)}</p>
         <div class="parade">
-          ${ORDER.map((id, i) => `<div><span class="bob" style="display:block;animation-delay:${i * 0.18}s">${svg(id)}</span>${CHARS[id].name}</div>`).join('')}
+          ${ORDER.map((id, i) => `<button data-go="#/r/friend/${id}"><span class="bob" style="display:block;animation-delay:${(i % 4) * 0.2 + Math.floor(i / 4) * 0.1}s">${svg(id)}</span><b>${CHARS[id].mbti}</b>${CHARS[id].name}</button>`).join('')}
         </div>
-        <button class="btn" data-go="#/t/${main.id}">심리테스트 시작하기</button>
+        <div class="meta"><span class="chip">${main.questions.length}문항</span><span class="chip">${main.time}</span><span class="chip">16가지 유형</span></div>
+        <button class="btn" data-go="#/t/${main.id}">MBTI 테스트 시작하기</button>
       </section>
       ${adfit('home')}
-      <h2 class="section-title">다른 테스트도 해볼까?</h2>
+      <h2 class="section-title">MBTI 4가지 지표로 분석해요</h2>
+      <div class="axes">${AXES.map((x) => `
+        <div class="axis"><small>${x.q}</small>
+          <div><b>${x.a}</b> ${x.an}<i>vs</i>${x.bn} <b>${x.b}</b></div>
+        </div>`).join('')}
+      </div>
+      <h2 class="section-title">다른 MBTI 테스트도 해볼까?</h2>
       <div class="cards">${TESTS.map(testCard).join('')}</div>
-      <p class="foot">말랑마을 친구들은 이 사이트의 오리지널 캐릭터예요.</p>`;
+      <p class="foot">${NOTE}</p>`;
     loadAdfit();
   }
 
@@ -72,7 +81,7 @@
         <div class="big bob">${svg(c, { bg: true })}</div>
         <h1>${esc(t.title)}</h1>
         <p>${esc(t.desc)}</p>
-        <div class="meta"><span class="chip">${t.questions.length}문항</span><span class="chip">약 1분</span><span class="chip">결과 8가지</span></div>
+        <div class="meta"><span class="chip">${t.questions.length}문항</span><span class="chip">${t.time}</span><span class="chip">16가지 유형</span></div>
         <button class="btn" data-act="start" data-id="${t.id}">테스트 시작하기</button>
       </section>`;
   }
@@ -88,51 +97,71 @@
         <div class="qnum">Q${play.step + 1}. <span style="color:var(--sub)">/ ${t.questions.length}</span></div>
         <span class="peek">${svg(peek)}</span>
         <h2>${esc(q.q)}</h2>
-        <div class="answers">
+        <div class="answers${q.a.length === 2 ? ' two' : ''}">
           ${q.a.map((a, i) => `<button class="answer" data-act="pick" data-i="${i}"><span class="k">${'ABCD'[i]}</span><span>${esc(a.t)}</span></button>`).join('')}
         </div>
       </section>`;
     requestAnimationFrame(() => { const i = $app.querySelector('.progress i'); if (i) i.style.width = `${((play.step + 0.5) / t.questions.length) * 100}%`; });
   }
 
-  function loading(t, rid) {
+  function loading(t, res) {
+    const rid = BY_MBTI[res.mbti];
     const picks = [rid, ...ORDER.filter((x) => x !== rid)].slice(0, 3).sort(() => Math.random() - 0.5);
     $app.innerHTML = `
       <section class="loading">
         <div class="row">${picks.map((id) => svg(id)).join('')}</div>
-        <h2>말랑 친구들이 분석 중…</h2>
-        <p>나와 닮은 친구를 찾고 있어요</p>
+        <h2>MBTI 분석 중…</h2>
+        <p>16마리 말랑 친구 중 나와 닮은 친구를 찾고 있어요</p>
       </section>`;
-    setTimeout(() => { try { sessionStorage.setItem('mine', `${t.id}/${rid}`); } catch (e) {} go(`#/r/${t.id}/${rid}`); }, 1600);
+    setTimeout(() => { try { sessionStorage.setItem('mine', `${t.id}/${rid}`); sessionStorage.setItem('pct', JSON.stringify(res.pct)); } catch (e) {} go(`#/r/${t.id}/${rid}`); }, 1600);
+  }
+
+  function bars(pct) {
+    return `<div class="box"><h3>나의 MBTI 지표</h3><div class="bars">${AXES.map((x, i) => {
+      const L = pct[i] >= 50;
+      return `<div class="bar">
+        <span class="${L ? 'on' : ''}">${x.a} ${x.an}</span>
+        <div class="track${L ? '' : ' r'}"><i style="width:${L ? pct[i] : 100 - pct[i]}%"></i></div>
+        <span class="${L ? '' : 'on'}">${x.bn} ${x.b}</span>
+        <em>${L ? x.a : x.b} ${L ? pct[i] : 100 - pct[i]}%</em>
+      </div>`; }).join('')}</div></div>`;
   }
 
   function result(t, rid) {
     const r = t.results[rid], c = CHARS[rid];
-    let mine = false;
-    try { mine = sessionStorage.getItem('mine') === `${t.id}/${rid}`; } catch (e) {}
+    let mine = false, pct = null;
+    try {
+      mine = sessionStorage.getItem('mine') === `${t.id}/${rid}`;
+      if (mine) pct = JSON.parse(sessionStorage.getItem('pct'));
+    } catch (e) {}
     const others = TESTS.filter((x) => x.id !== t.id);
-    const mate = (k, label) => `
-      <button data-go="#/r/${t.id}/${r[k]}">
-        <small>${label}</small>${svg(r[k])}<b>${CHARS[r[k]].name}</b><em>${esc(t.results[r[k]].title)}</em>
+    const mate = (k, label) => {
+      const m = c[k];
+      return `<button data-go="#/r/${t.id}/${m}">
+        <small>${label}</small>${svg(m)}<b>${CHARS[m].mbti} ${CHARS[m].name}</b><em>${esc(t.results[m].title)}</em>
       </button>`;
+    };
+    const tags = r.tags || TESTS[0].results[rid].tags;
     $app.innerHTML = `
       ${top(true)}
       <section class="result slide">
-        ${mine ? '' : `<div class="friend-banner">친구가 공유한 결과예요. 나는 어떤 친구일까? 👀</div>`}
+        ${mine ? '' : `<div class="friend-banner">나는 어떤 유형일까? 테스트로 확인해 봐요 👀</div>`}
         <div class="rhead" style="background:${c.color}">
           <p class="pre">${esc(t.short)}</p>
-          <h2 class="rtitle" style="color:${c.accent}">${esc(r.title)}</h2>
-          <h1 class="rname">${c.name}</h1>
+          <div class="mbti" style="color:${c.accent}">${c.mbti}</div>
+          <h2 class="rtitle">${esc(r.title)}</h2>
           <span class="rart bob">${svg(rid)}</span>
-          <div class="tags">${r.tags.map((x) => `<span>#${esc(x)}</span>`).join('')}</div>
+          <h1 class="rname">${c.name}</h1>
+          <div class="tags">${tags.map((x) => `<span>#${esc(x)}</span>`).join('')}</div>
         </div>
+        ${pct && pct.length === 4 ? bars(pct) : ''}
         <div class="box"><p>${esc(r.summary)}</p></div>
         <div class="box" style="--dot:${c.accent}">
-          <h3>${c.name} 유형의 특징</h3>
+          <h3>${c.mbti} ${c.name} 유형의 특징</h3>
           <ul>${r.traits.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
         </div>
         <div class="box tip" style="background:${c.color}">"${esc(r.tip)}"</div>
-        <div class="match">${mate('best', '찰떡궁합 💗')}${mate('worst', '조금 안 맞아요 💦')}</div>
+        <div class="match">${mate('best', 'MBTI 찰떡궁합 💗')}${mate('worst', '조금 안 맞아요 💦')}</div>
         ${coupang(t.id, rid)}
         ${adfit('result')}
         <div class="share">
@@ -146,10 +175,12 @@
           ${mine ? `<button class="btn ghost small" data-act="start" data-id="${t.id}">다시 하기</button>` : ''}
         </div>
         <div class="more">
-          <h2 class="section-title" style="margin-left:0">다른 테스트도 해볼까?</h2>
+          <h2 class="section-title" style="margin-left:0">16유형 말랑 도감</h2>
+          <div class="dex">${ORDER.map((id) => `<button data-go="#/r/${t.id}/${id}" class="${id === rid ? 'me' : ''}">${svg(id)}<b>${CHARS[id].mbti}</b></button>`).join('')}</div>
+          <h2 class="section-title" style="margin-left:0">다른 MBTI 테스트도 해볼까?</h2>
           <div class="cards">${others.map(testCard).join('')}</div>
         </div>
-        <p class="foot">말랑마을 친구들은 이 사이트의 오리지널 캐릭터예요.</p>
+        <p class="foot">${NOTE}</p>
       </section>`;
     loadAdfit();
   }
@@ -194,7 +225,7 @@
         Kakao.Share.sendDefault({
           objectType: 'feed',
           content: {
-            title: `나는 ${c.name}! "${r.title}"`,
+            title: `나는 ${c.mbti} ${c.name}! "${r.title}"`,
             description: `${t.short} 너는 어떤 친구야?`,
             imageUrl: `${C.SITE_URL}assets/og/${tid}-${rid}.png`,
             link: { mobileWebUrl: url, webUrl: url },
@@ -207,7 +238,7 @@
         return;
       } catch (e) {}
     }
-    if (navigator.share) { try { await navigator.share({ title: C.SITE_NAME, text: `나는 ${c.name}! ${t.short}`, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    if (navigator.share) { try { await navigator.share({ title: C.SITE_NAME, text: `나는 ${c.mbti} ${c.name}! ${t.short}`, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
     toast((await copy(url)) ? '카카오톡을 열 수 없어서 링크를 복사했어요' : '링크 복사에 실패했어요');
   }
 
@@ -234,11 +265,11 @@
     x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.arc(W / 2, 560, 330, 0, Math.PI * 2); x.fill();
     x.textAlign = 'center'; x.fillStyle = '#3A2E28';
     x.font = '44px Jua, sans-serif'; x.globalAlpha = .65; x.fillText(t.short, W / 2, 120); x.globalAlpha = 1;
-    x.fillStyle = c.accent; x.font = '64px Jua, sans-serif'; x.fillText(r.title, W / 2, 210);
-    x.fillStyle = '#3A2E28'; x.font = '110px Jua, sans-serif'; x.fillText(c.name, W / 2, 330);
+    x.fillStyle = c.accent; x.font = '120px Jua, sans-serif'; x.fillText(c.mbti, W / 2, 245);
+    x.fillStyle = '#3A2E28'; x.font = '60px Jua, sans-serif'; x.fillText(`${r.title} ${c.name}`, W / 2, 330);
     const img = await svgImage(rid); x.drawImage(img, W / 2 - 290, 340, 580, 580);
     x.font = '40px Jua, sans-serif';
-    const tags = r.tags.map((s) => '#' + s).join('  ');
+    const tags = (r.tags || TESTS[0].results[rid].tags).map((s) => '#' + s).join('  ');
     x.fillText(tags, W / 2, 990);
     x.font = '38px "Gowun Dodum", sans-serif'; x.fillStyle = '#5A4A40';
     wrap(x, r.tip, 900).slice(0, 3).forEach((l, i) => x.fillText(l, W / 2, 1080 + i * 56));

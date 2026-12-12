@@ -25,18 +25,20 @@ const page = (body, css = '') => `<!DOCTYPE html><html><head><meta charset="utf-
 function ogMain() {
   return page(`
     <div class="w">
-      <div class="t"><small>말랑마을 심리테스트</small><h1>나는 말랑마을<br>어떤 친구일까?</h1><p>나와 꼭 닮은 말랑 친구를 찾아봐요</p></div>
-      <div class="g">${M.ORDER.map((id) => M.svg(id)).join('')}</div>
+      <div class="t"><span class="badge">MBTI 캐릭터 테스트</span><h1>나의 MBTI<br>말랑 캐릭터는?</h1><p>16유형 말랑마을 친구 중<br>나와 꼭 닮은 친구는 누구?</p></div>
+      <div class="g">${M.ORDER.map((id) => `<div>${M.svg(id)}<b>${M.CHARS[id].mbti}</b></div>`).join('')}</div>
     </div>`, `
-    .w{height:100%;background:#FFF1E4;display:grid;grid-template-columns:520px 1fr;align-items:center;padding:0 56px;gap:24px}
-    small{font-size:30px;color:#FF7A6B}h1{font-size:76px;line-height:1.12;margin:10px 0 16px;font-weight:400}p{font-family:'Gowun Dodum';font-size:30px;margin:0;color:#8A7A70}
-    .g{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#fff;border-radius:40px;padding:18px}.g svg{width:100%;display:block}`);
+    .w{height:100%;background:#FFF1E4;display:grid;grid-template-columns:500px 1fr;align-items:center;padding:0 40px 0 60px;gap:20px}
+    .badge{display:inline-block;background:#3A2E28;color:#fff;font-size:28px;padding:6px 20px;border-radius:99px}
+    h1{font-size:78px;line-height:1.12;margin:18px 0 16px;font-weight:400}p{font-family:'Gowun Dodum';font-size:28px;margin:0;color:#8A7A70;line-height:1.4}
+    .g{display:grid;grid-template-columns:repeat(4,1fr);gap:0 6px;background:#fff;border-radius:36px;padding:12px 16px}
+    .g div{text-align:center}.g svg{width:112px;display:block;margin:0 auto}.g b{font-weight:400;font-size:20px;display:block;margin-top:-6px}`);
 }
 function ogTest(t, cid) {
   const c = M.CHARS[cid];
   return page(`
     <div class="w" style="background:${c.color}">
-      <div class="t"><small>말랑마을 심리테스트</small><h1>${esc(t.title).replace(/\n/g, '<br>')}</h1><p>${t.questions.length}문항 · 결과 8가지</p></div>
+      <div class="t"><small>말랑마을 심리테스트</small><h1>${esc(t.title).replace(/\n/g, '<br>')}</h1><p>${t.questions.length}문항 · MBTI 16유형</p></div>
       <div class="a">${M.svg(cid, { bg: false })}</div>
     </div>`, `
     .w{height:100%;display:grid;grid-template-columns:1fr 470px;align-items:center;padding:0 40px 0 72px}
@@ -47,20 +49,20 @@ function ogResult(t, cid) {
   const c = M.CHARS[cid], r = t.results[cid];
   return page(`
     <div class="w" style="background:${c.color}">
-      <div class="t"><small>${esc(t.short)}</small><h2 style="color:${c.accent}">${esc(r.title)}</h2><h1>나는 ${c.name}!</h1>
-      <div class="tags">${r.tags.map((x) => `<span>#${esc(x)}</span>`).join('')}</div></div>
+      <div class="t"><small>${esc(t.short)}</small><div class="m" style="color:${c.accent}">${c.mbti}</div><h2>${esc(r.title)}</h2><h1>나는 ${c.name}!</h1>
+      <div class="tags">${(r.tags || TESTS[0].results[cid].tags).map((x) => `<span>#${esc(x)}</span>`).join('')}</div></div>
       <div class="a">${M.svg(cid)}</div>
     </div>`, `
     .w{height:100%;display:grid;grid-template-columns:1fr 470px;align-items:center;padding:0 40px 0 72px}
-    small{font-size:30px;opacity:.7}h2{font-size:52px;margin:14px 0 0;font-weight:400;line-height:1.2}h1{font-size:96px;margin:4px 0 22px;font-weight:400;line-height:1.1}
+    small{font-size:28px;opacity:.7}.m{font-size:110px;line-height:1;margin-top:10px;letter-spacing:3px}h2{font-size:44px;margin:6px 0 0;font-weight:400;line-height:1.2}h1{font-size:64px;margin:2px 0 18px;font-weight:400;line-height:1.1}
     .tags{display:flex;gap:10px;flex-wrap:wrap}.tags span{background:rgba(255,255,255,.75);border-radius:99px;padding:6px 18px;font-size:28px}
     .a{background:rgba(255,255,255,.6);border-radius:50%;width:470px;height:470px;display:grid;place-items:center}.a svg{width:430px}`);
 }
-const thumbChar = { friend: 'hamster', love: 'duck', chat: 'penguin' };
+const thumbChar = { friend: 'whale', love: 'duck', chat: 'penguin' };
 
 function sharePage(t, cid) {
   const c = M.CHARS[cid], r = t.results[cid];
-  const title = `나는 ${c.name}! "${r.title}" | ${t.short}`;
+  const title = `나는 ${c.mbti} ${c.name}! "${r.title}" | ${t.short}`;
   const desc = `${r.summary.split('.')[0]}. 너는 어떤 친구야? 지금 테스트해 봐!`;
   const img = `${SITE_URL}assets/og/${t.id}-${cid}.png`;
   const url = `${SITE_URL}r/${t.id}/${cid}/`;
@@ -77,6 +79,8 @@ function sharePage(t, cid) {
 }
 
 (async () => {
+  ['assets/og', 'assets/chars'].forEach(mk);
+  for (const d of ['assets/og', 'assets/chars', 'r']) fs.rmSync(path.join(ROOT, d), { recursive: true, force: true });
   ['assets/og', 'assets/chars'].forEach(mk);
   fs.writeFileSync(path.join(ROOT, 'assets/favicon.svg'), M.svg('hamster', { bg: true }));
 
