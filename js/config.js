@@ -5,7 +5,7 @@ window.MALLANG_CONFIG = {
   KAKAO_JS_KEY: '4d8f0396006588f0245355925b573994',
 
   // ── 방문자 분석: 구글 애널리틱스 측정 ID (예: 'G-ABC123XYZ') ──
-  GA4_ID: '',
+  GA4_ID: 'G-T630YT83KK',
 
   // ── 카카오 애드핏: 광고 단위 ID (예: 'DAN-xxxxxxxxxxxx') ──
   // 크기는 애드핏에서 광고 단위를 만들 때 고른 크기와 같아야 해요.
