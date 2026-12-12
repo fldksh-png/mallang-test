@@ -213,33 +213,52 @@
       ta.remove(); return ok;
     }
   }
+  let kakaoErr = '';
   window.initKakao = () => {
-    try { if (window.Kakao && !Kakao.isInitialized()) Kakao.init(C.KAKAO_JS_KEY); } catch (e) {}
+    try {
+      if (window.Kakao && !Kakao.isInitialized()) Kakao.init(C.KAKAO_JS_KEY);
+    } catch (e) { kakaoErr = '초기화 실패: ' + (e.message || e); console.error('[Kakao]', e); }
   };
   async function kakaoShare(tid, rid) {
     const t = byId(tid), r = t.results[rid], c = CHARS[rid];
-    window.initKakao();
     const url = shareUrl(tid, rid);
-    if (window.Kakao && Kakao.isInitialized && Kakao.isInitialized() && Kakao.Share) {
-      try {
-        Kakao.Share.sendDefault({
-          objectType: 'feed',
-          content: {
-            title: `나는 ${c.mbti} ${c.name}! "${r.title}"`,
-            description: `${t.short} 너는 어떤 친구야?`,
-            imageUrl: `${C.SITE_URL}assets/og/${tid}-${rid}.png`,
-            link: { mobileWebUrl: url, webUrl: url },
-          },
-          buttons: [
-            { title: '결과 보기', link: { mobileWebUrl: url, webUrl: url } },
-            { title: '나도 해보기', link: { mobileWebUrl: `${C.SITE_URL}#/t/${tid}`, webUrl: `${C.SITE_URL}#/t/${tid}` } },
-          ],
-        });
-        return;
-      } catch (e) {}
+    let reason = '';
+    if (!window.Kakao) reason = '카카오 스크립트를 불러오지 못했어요 (광고 차단 앱 또는 네트워크 확인)';
+    else {
+      window.initKakao();
+      if (!Kakao.isInitialized()) reason = kakaoErr || 'JavaScript 키 초기화에 실패했어요';
+      else if (!Kakao.Share) reason = '카카오 SDK 버전에 공유 기능이 없어요';
+      else {
+        try {
+          Kakao.Share.sendDefault({
+            objectType: 'feed',
+            content: {
+              title: `나는 ${c.mbti} ${c.name}! "${r.title}"`,
+              description: `${t.short} 너는 어떤 유형이야?`,
+              imageUrl: `${C.SITE_URL}assets/og/${tid}-${rid}.png`,
+              imageWidth: 1200, imageHeight: 630,
+              link: { mobileWebUrl: url, webUrl: url },
+            },
+            buttons: [
+              { title: '결과 보기', link: { mobileWebUrl: url, webUrl: url } },
+              { title: '나도 해보기', link: { mobileWebUrl: C.SITE_URL, webUrl: C.SITE_URL } },
+            ],
+          });
+          return;
+        } catch (e) { reason = '공유 실패: ' + (e.message || e); console.error('[Kakao]', e); }
+      }
     }
-    if (navigator.share) { try { await navigator.share({ title: C.SITE_NAME, text: `나는 ${c.mbti} ${c.name}! ${t.short}`, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-    toast((await copy(url)) ? '카카오톡을 열 수 없어서 링크를 복사했어요' : '링크 복사에 실패했어요');
+    console.warn('[Kakao] ' + reason);
+    if (navigator.share) {
+      try { await navigator.share({ title: C.SITE_NAME, text: `나는 ${c.mbti} ${c.name}! ${t.short}`, url }); return; }
+      catch (e) { if (e.name === 'AbortError') return; }
+    }
+    const copied = await copy(url);
+    showMsg(`카카오톡 공유를 열지 못했어요.<br><small>${esc(reason)}</small><br><br>${copied ? '대신 링크를 복사했어요. 카톡에 붙여넣기 해 주세요!' : ''}`);
+  }
+  function showMsg(html) {
+    $modal.innerHTML = `<div class="sheet"><p>${html}</p><button class="btn ghost small" data-act="close">닫기</button></div>`;
+    $modal.hidden = false;
   }
 
   /* ── 결과 이미지 만들기 ─────────────── */
