@@ -26,23 +26,52 @@
       <span><b>${esc(t.short)}</b><small>${t.questions.length}문항 · ${t.time} · 16유형</small></span>
     </button>`;
 
+  /* ── 방문자 분석 (GA4) ─────────────── */
+  function track(name, params = {}) {
+    try { if (window.gtag) gtag('event', name, params); } catch (e) {}
+  }
+  (function initGA() {
+    if (!C.GA4_ID) return;
+    const s = document.createElement('script');
+    s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(C.GA4_ID)}`;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', C.GA4_ID, { send_page_view: false });
+  })();
+  function pageView() {
+    track('page_view', { page_location: location.href, page_path: location.pathname + location.hash, page_title: document.title });
+  }
+
+  /* ── 광고: 카카오 애드핏 ─────────────── */
   function adfit(slot) {
-    if (!C.ADFIT.enabled || !C.ADFIT.units[slot]) return '';
-    return `<div class="ad"><ins class="kakao_ad_area" style="display:none" data-ad-unit="${esc(C.ADFIT.units[slot])}" data-ad-width="320" data-ad-height="100"></ins></div>`;
+    const u = C.ADFIT.enabled && C.ADFIT.units[slot];
+    if (!u || !u.id) return '';
+    return `<div class="ad"><small class="ad-label">광고</small><ins class="kakao_ad_area" style="display:none" data-ad-unit="${esc(u.id)}" data-ad-width="${+u.w}" data-ad-height="${+u.h}"></ins></div>`;
   }
   function loadAdfit() {
-    if (!C.ADFIT.enabled || document.getElementById('adfit-js')) return;
+    // 화면이 바뀔 때마다 새로 그려진 광고 자리를 채우도록 스크립트를 다시 붙여요.
+    if (!C.ADFIT.enabled || !$app.querySelector('.kakao_ad_area')) return;
+    const old = document.getElementById('adfit-js');
+    if (old) old.remove();
     const s = document.createElement('script');
-    s.id = 'adfit-js'; s.async = true; s.src = '//t1.daumcdn.net/kas/static/ba.min.js';
+    s.id = 'adfit-js'; s.async = true; s.src = 'https://t1.daumcdn.net/kas/static/ba.min.js';
     document.body.appendChild(s);
   }
-  function coupang(testId, charId) {
-    const item = C.COUPANG.enabled && C.COUPANG.links[testId] && C.COUPANG.links[testId][charId];
-    if (!item) return '';
+
+  /* ── 제휴: 쿠팡 파트너스 ─────────────── */
+  function coupang(charId) {
+    if (!C.COUPANG.enabled) return '';
+    const item = C.COUPANG.links[charId];
+    const b = C.COUPANG.banner;
+    if (!item && !(b && b.src)) return '';
     return `<div class="ad">
-      <a class="reco" href="${esc(item.url)}" target="_blank" rel="sponsored noopener">
-        <small>${esc(CHARS[charId].name)} 유형에게 추천하는 아이템</small><b>${esc(item.name)} →</b>
-      </a><div class="disc">${esc(C.COUPANG.disclosure)}</div></div>`;
+      ${item ? `<a class="reco" href="${esc(item.url)}" target="_blank" rel="sponsored noopener" data-track="coupang_click" data-char="${charId}">
+        <small>${esc(CHARS[charId].mbti)} ${esc(CHARS[charId].name)} 유형에게 추천하는 아이템</small><b>${esc(item.name)} →</b>
+      </a>` : ''}
+      ${b && b.src ? `<iframe src="${esc(b.src)}" width="${+b.w}" height="${+b.h}" frameborder="0" scrolling="no" referrerpolicy="unsafe-url" loading="lazy" style="margin-top:10px;max-width:100%"></iframe>` : ''}
+      <div class="disc">${esc(C.COUPANG.disclosure)}</div></div>`;
   }
 
   /* ── 화면 ───────────────────────────── */
@@ -69,7 +98,7 @@
       </div>
       <h2 class="section-title">다른 MBTI 테스트도 해볼까?</h2>
       <div class="cards">${TESTS.map(testCard).join('')}</div>
-      <p class="foot">${NOTE}</p>`;
+      <p class="foot">${NOTE}<br><a href="privacy.html">개인정보처리방침</a></p>`;
     loadAdfit();
   }
 
@@ -156,14 +185,14 @@
         </div>
         ${pct && pct.length === 4 ? bars(pct) : ''}
         <div class="box"><p>${esc(r.summary)}</p></div>
+        ${adfit('result')}
         <div class="box" style="--dot:${c.accent}">
           <h3>${c.mbti} ${c.name} 유형의 특징</h3>
           <ul>${r.traits.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
         </div>
         <div class="box tip" style="background:${c.color}">"${esc(r.tip)}"</div>
         <div class="match">${mate('best', 'MBTI 찰떡궁합 💗')}${mate('worst', '조금 안 맞아요 💦')}</div>
-        ${coupang(t.id, rid)}
-        ${adfit('result')}
+        ${coupang(rid)}
         <div class="share">
           <h3>${mine ? '친구에게 결과 공유하기' : '나도 테스트 해보기'}</h3>
           ${mine ? '' : `<button class="btn" data-go="#/t/${t.id}">나도 테스트 하기</button>`}
@@ -180,7 +209,8 @@
           <h2 class="section-title" style="margin-left:0">다른 MBTI 테스트도 해볼까?</h2>
           <div class="cards">${others.map(testCard).join('')}</div>
         </div>
-        <p class="foot">${NOTE}</p>
+        ${adfit('result_bottom')}
+        <p class="foot">${NOTE}<br><a href="privacy.html">개인정보처리방침</a></p>
       </section>`;
     loadAdfit();
   }
@@ -190,6 +220,7 @@
     const [, view, a, b] = (location.hash || '#/').split('/');
     const t = a && byId(a);
     window.scrollTo(0, 0);
+    setTimeout(pageView, 0);
     if (view === 't' && t) return intro(t);
     if (view === 'q' && t) {
       if (!play || play.id !== t.id) play = { id: t.id, step: 0, answers: [] };
@@ -314,6 +345,8 @@
 
   /* ── 이벤트 ─────────────────────────── */
   document.addEventListener('click', async (e) => {
+    const tr = e.target.closest('[data-track]');
+    if (tr) track(tr.dataset.track, { char: tr.dataset.char || '' });
     const el = e.target.closest('[data-go],[data-act]');
     if (!el) { if (e.target === $modal) $modal.hidden = true; return; }
     if (el.dataset.go) return go(el.dataset.go);
@@ -322,7 +355,7 @@
       if (play && location.hash.startsWith('#/q/') && play.step > 0) { play.step--; play.answers.pop(); return question(); }
       return history.length > 1 ? history.back() : go('#/');
     }
-    if (act === 'start') { play = { id: el.dataset.id, step: 0, answers: [] }; return location.hash === `#/q/${play.id}` ? question() : go(`#/q/${play.id}`); }
+    if (act === 'start') { track('test_start', { test: el.dataset.id }); play = { id: el.dataset.id, step: 0, answers: [] }; return location.hash === `#/q/${play.id}` ? question() : go(`#/q/${play.id}`); }
     if (act === 'pick') {
       if (el.disabled) return;
       $app.querySelectorAll('.answer').forEach((b) => (b.disabled = true));
@@ -330,13 +363,15 @@
       const t = byId(play.id);
       play.answers.push(+el.dataset.i);
       setTimeout(() => {
-        if (play.answers.length >= t.questions.length) return loading(t, score(t, play.answers));
+        if (play.answers.length >= t.questions.length) { const res = score(t, play.answers); track('test_complete', { test: t.id, mbti: res.mbti }); return loading(t, res); }
         play.step++; question();
       }, 220);
       return;
     }
-    if (act === 'kakao') return kakaoShare(el.dataset.t, el.dataset.r);
+    if (act === 'kakao') { track('share', { method: 'kakao', test: el.dataset.t }); return kakaoShare(el.dataset.t, el.dataset.r); }
+    if (act === 'copy') track('share', { method: 'link', test: el.dataset.t });
     if (act === 'copy') return toast((await copy(shareUrl(el.dataset.t, el.dataset.r))) ? '링크를 복사했어요! 친구에게 붙여넣기 해보세요' : '복사에 실패했어요');
+    if (act === 'image') track('share', { method: 'image', test: el.dataset.t });
     if (act === 'image') return showImage(el.dataset.t, el.dataset.r);
     if (act === 'close') { $modal.hidden = true; }
   });

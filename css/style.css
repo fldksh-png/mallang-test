@@ -170,6 +170,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--main); outline-
 
 /* 광고/제휴 자리 */
 .ad { margin: 18px 0; text-align: center; }
+.ad-label { display: block; font-size: 11px; color: var(--sub); margin-bottom: 4px; }
+.foot a { color: var(--sub); }
 .ad .disc { font-size: 12px; color: var(--sub); margin-top: 6px; }
 .reco { display: block; background: #fff; border-radius: var(--r); padding: 16px; text-decoration: none; color: inherit; box-shadow: 0 4px 0 var(--line); }
 .reco b { font-family: 'Jua'; font-weight: 400; font-size: 18px; display: block; }
