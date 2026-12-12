@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="햄찌" class=""><circle cx="100" cy="108" r="96" fill="#FFEBC4"/>
+      <circle cx="60" cy="60" r="17" fill="#E4A04C"/><circle cx="60" cy="60" r="8" fill="#F7C6B4"/>
+      <circle cx="140" cy="60" r="17" fill="#E4A04C"/><circle cx="140" cy="60" r="8" fill="#F7C6B4"/>
+      <ellipse cx="100" cy="114" rx="72" ry="64" fill="#F2B866"/>
+      <ellipse cx="100" cy="134" rx="48" ry="42" fill="#FFF6EA"/>
+      <circle cx="60" cy="128" r="26" fill="#FFF6EA"/><circle cx="140" cy="128" r="26" fill="#FFF6EA"/>
+      <ellipse cx="58" cy="128" rx="10" ry="5.5" fill="#F8A29C" opacity=".75"/><ellipse cx="142" cy="128" rx="10" ry="5.5" fill="#F8A29C" opacity=".75"/>
+      <circle cx="82" cy="104" r="6.5" fill="#2B2420"/><circle cx="84.275" cy="101.4" r="2.145" fill="#fff"/><circle cx="118" cy="104" r="6.5" fill="#2B2420"/><circle cx="120.275" cy="101.4" r="2.145" fill="#fff"/>
+      <path d="M96 116 h8 l-4 4 z" fill="#F28B8B" stroke="#F28B8B" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M91 124 q4.5 5 9 0 q4.5 5 9 0" fill="none" stroke="#2B2420" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="100" cy="154" rx="9" ry="15" fill="#4A3B33"/>
+      <path d="M100 141 v26" fill="none" stroke="#EDE3D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="87" cy="156" r="8.5" fill="#F7C6B4"/><circle cx="113" cy="156" r="8.5" fill="#F7C6B4"/>
+      <ellipse cx="80" cy="176" rx="12" ry="6" fill="#E4A04C"/><ellipse cx="120" cy="176" rx="12" ry="6" fill="#E4A04C"/></svg>
