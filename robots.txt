@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://mallang.cocoranggames.com/sitemap.xml
+
+#DaumWebMasterTool:ab39bb3a2d14b7edb9c0fca13746ced6f14501144ce284763014048728a726ba:arGxi2t6C59i6ialfzgqEw==
